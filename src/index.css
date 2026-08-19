@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Vefive Transport brand: deep blue + haulage orange */
+@theme {
+  --color-brand-50:  #eef4fc;
+  --color-brand-100: #d7e5f7;
+  --color-brand-200: #b0c9ee;
+  --color-brand-300: #7fa5e0;
+  --color-brand-400: #4a79cb;
+  --color-brand-500: #2456a8;
+  --color-brand-600: #14468f;
+  --color-brand-700: #0b3c7a;
+  --color-brand-800: #082d5c;
+  --color-brand-900: #061f40;
+
+  --color-accent-50:  #fff5ec;
+  --color-accent-100: #ffe6d0;
+  --color-accent-200: #ffc79c;
+  --color-accent-300: #ffa565;
+  --color-accent-400: #fa8c3c;
+  --color-accent-500: #f47b20;
+  --color-accent-600: #d95f0c;
+  --color-accent-700: #b34a0a;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Numeric columns line up when digits share a width */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Consistent focus ring across every interactive control */
+.focus-brand {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+
+@media print {
+  .no-print { display: none !important; }
+}
