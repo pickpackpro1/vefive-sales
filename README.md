@@ -39,6 +39,13 @@ lead list — it runs through aggregate-only database functions.
    [`supabase/schema.sql`](supabase/schema.sql), and run it. It creates every
    table, the row-level security policies, the KPI functions, and seeds the
    fleet with your 7.5t, 18t and artic.
+
+   > **If this Supabase project is shared with other apps**, note that
+   > everything here lives in its own `vefive` Postgres schema, not `public`
+   > — so it can't collide with another app's tables of the same name. After
+   > running the SQL, go to **Project Settings → API → Exposed schemas** and
+   > add `vefive` to the list (`public` stays there too if other apps need
+   > it). Skip this only if `vefive` is genuinely the sole app in the project.
 4. Go to **Authentication → Providers → Email** and turn **Confirm email**
    off if you'd rather people sign in immediately without a confirmation link.
 

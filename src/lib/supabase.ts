@@ -13,5 +13,11 @@ export const isConfigured = Boolean(url && anonKey)
 export const supabase = createClient(
   url ?? 'https://placeholder.supabase.co',
   anonKey ?? 'placeholder',
-  { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } },
+  {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+    // This Supabase project is shared with other apps, so this app's tables
+    // live in their own `vefive` schema rather than `public`. Must also be
+    // added under Project Settings → API → Exposed schemas.
+    db: { schema: 'vefive' },
+  },
 )
