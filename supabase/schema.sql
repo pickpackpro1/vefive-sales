@@ -143,7 +143,7 @@ create table if not exists vefive.settings (
 insert into vefive.settings (id) values (1) on conflict (id) do nothing;
 
 create table if not exists vefive.vehicles (
-  id          uuid primary key default public.gen_random_uuid(),
+  id          uuid primary key default gen_random_uuid(),
   name        text not null,
   registration text,
   type        vefive.vehicle_type not null,
@@ -164,7 +164,7 @@ where not exists (select 1 from vefive.vehicles);
 -- 4. Leads
 -- ---------------------------------------------------------------------
 create table if not exists vefive.leads (
-  id                     uuid primary key default public.gen_random_uuid(),
+  id                     uuid primary key default gen_random_uuid(),
   owner_id               uuid not null references vefive.profiles(id) on delete restrict,
 
   -- identity
@@ -219,7 +219,7 @@ create unique index if not exists leads_dedupe_idx
 -- 5. Calls (the activity log — one row per dial)
 -- ---------------------------------------------------------------------
 create table if not exists vefive.calls (
-  id            uuid primary key default public.gen_random_uuid(),
+  id            uuid primary key default gen_random_uuid(),
   lead_id       uuid not null references vefive.leads(id) on delete cascade,
   user_id       uuid not null references vefive.profiles(id) on delete restrict,
   outcome       vefive.call_outcome not null,
@@ -242,7 +242,7 @@ $$;
 -- 6. Quotes
 -- ---------------------------------------------------------------------
 create table if not exists vefive.quotes (
-  id           uuid primary key default public.gen_random_uuid(),
+  id           uuid primary key default gen_random_uuid(),
   lead_id      uuid not null references vefive.leads(id) on delete cascade,
   user_id      uuid not null references vefive.profiles(id) on delete restrict,
   quote_ref    text unique,
@@ -261,7 +261,7 @@ create index if not exists quotes_lead_idx on vefive.quotes(lead_id);
 create index if not exists quotes_user_idx on vefive.quotes(user_id, created_at);
 
 create table if not exists vefive.quote_lines (
-  id           uuid primary key default public.gen_random_uuid(),
+  id           uuid primary key default gen_random_uuid(),
   quote_id     uuid not null references vefive.quotes(id) on delete cascade,
   description  text,
   lane_from    text,
@@ -312,7 +312,7 @@ create trigger quote_lines_recalc
 -- 7. Jobs (won work — own fleet or subcontracted to Haulage Exchange)
 -- ---------------------------------------------------------------------
 create table if not exists vefive.jobs (
-  id                  uuid primary key default public.gen_random_uuid(),
+  id                  uuid primary key default gen_random_uuid(),
   lead_id             uuid not null references vefive.leads(id) on delete restrict,
   quote_id            uuid references vefive.quotes(id) on delete set null,
   created_by          uuid not null references vefive.profiles(id) on delete restrict,
